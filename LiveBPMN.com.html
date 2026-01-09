@@ -1,0 +1,132 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <title>LiveBPMN</title>
+    <meta charset="UTF-8">
+    <meta name="author" content="Barbier--Darnal informatique - B--Di"/>
+    <meta name="description" content="BPMN 2.x graphical executor"/>
+    <meta name="keywords" content="BPMN"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link rel="shortcut icon" href="./img/common/favicon.ico"/>
+    <link rel="stylesheet" type="text/css" href="./css/BPMiNer.css"/>
+    <link rel="stylesheet" type="text/css" href="./css/LiveBPMN.css"/>
+<!--    <link rel="stylesheet" type="text/css" href="./node_modules/tippy.js/dist/tippy.css"/>-->
+
+<!--    <script src="./node_modules/bpmn-js/dist/bpmn-viewer.production.min.js"></script>-->
+<!--    <script src="./lib/bpmn-moddle.umd.js"></script>-->
+<!--    <script src="./node_modules/html2canvas/dist/html2canvas.js"></script>-->
+<!--    <script src="./node_modules/scion-core/dist/scion.min.js"></script>-->
+<!--    <script src="./node_modules/@popperjs/core/dist/umd/popper.min.js"></script>-->
+<!--    <script src="./node_modules/tippy.js/dist/tippy.umd.min.js"></script>-->
+
+<!--    <script src="./js/BPMiNer.js" type="module"></script>-->
+<!--    <script src="./js/LiveBPMN.js" type="module"></script>-->
+
+    <script src="./prod/LiveBPMN.js" type="module"></script>
+</head>
+<body>
+<div>
+    <a id="Download" style="display: none;"></a>
+</div>
+
+<div>
+    <dialog id="Welcome">
+        <p><code>LiveBPMN</code> &#8669; <em>BPMN</em> (<em>Business Process Model and Notation</em>) execution</p>
+        <p>Right-click to load a <em>BPMN</em> file from you local file system
+        </p>
+        <p>You may alternatively choose a test case (top-left menu) or a business case (top-right menu)</p>
+        <p><code>LiveBPMN</code> is a free software as a service.
+            You may help us improve its quality by sending any comment to <code>contact@BarbierDarnal.com</code>
+        </p>
+        <p>*No-cookie Web site*</p>
+    </dialog>
+</div>
+
+<div class="grid">
+    <div class="Screen" id="LiveBPMN"></div>
+
+    <div class="Beat_effect TC" id="TC0">Tutorial</div>
+    <div class="Beat_effect TC" id="TC1">Boundary event</div>
+    <div class="Beat_effect TC" id="TC2">Cancel & compensation event</div>
+    <div class="Beat_effect TC" id="TC3">Complex gateway</div>
+    <div class="Beat_effect TC" id="TC4">Conditional and default flow</div>
+    <div class="Beat_effect TC" id="TC5">Embedded subprocess</div>
+    <div class="Beat_effect TC" id="TC6">Event subprocess</div>
+    <div class="Beat_effect TC" id="TC7">Event-based gateway</div>
+    <div class="Beat_effect TC" id="TC8">Exclusive & inclusive gateway</div>
+    <div class="Beat_effect TC" id="TC9">Message event</div>
+    <div class="Beat_effect TC" id="TC10">Parallel & inclusive gateway</div>
+    <div class="Beat_effect TC" id="TC11">Signal event</div>
+    <div class="Beat_effect TC" id="TC12">Terminate event</div>
+    <div class="Beat_effect TC" id="TC13">Timer event</div>
+    <div class="TC" id="TC14"><span id="TC14_">&nbsp;</span></div>
+    <div class="TC" id="TC15"><i>Ver. 1.0.9</i></div>
+    <div class="Beat_effect TC" id="TC16">Telework approval</div>
+    <div class="Beat_effect TC" id="TC17">Crisis management -start & end-</div>
+    <div class="Beat_effect TC" id="TC18">Crisis management -coordination-</div>
+    <div class="Beat_effect TC" id="TC19">Belongings' drop-off</div>
+
+    <div class="Menu Beat_effect" id="Reload"><img src="./img/LiveBPMN/twotone_autorenew_black_18dp.png"></div>
+    <div class="Menu Beat_effect" id="Camera"><img src="./img/LiveBPMN/twotone_photo_camera_black_18dp.png"></div>
+
+    <div class="Menu Menu_right" id="Information"><img src="./img/LiveBPMN/twotone_info_black_18dp.png"></div>
+    <div class="Menu Menu_right" id="Copyright"><img src="./img/LiveBPMN/twotone_copyright_black_18dp.png"></div>
+
+    <div class="BlaBlaBla Screen" id="Information_">
+        <p><code>LiveBPMN</code> &#8669; <em>BPMN</em> (<em>Business Process Model and Notation</em>) execution
+        </p>
+        <p>Right-click to load a <em>BPMN</em> file from you local file system
+        </p>
+        <p>You may alternatively choose a test case (top-left menu) or a business case (top-right menu)</p>
+        <p><code>LiveBPMN</code> is a free software as a service.
+            You may help us improve its quality by sending any comment to <code>contact@BarbierDarnal.com</code>
+        </p>
+    </div>
+
+    <div class="BlaBlaBla Screen" id="Copyright_">
+        <p><code>LiveBPMN.com</code> (the "WEB SITE") and <code>LiveBPMN</code> (the "SOFTWARE AS A SERVICE") &#8669;
+            &COPY; 2022-present <strong>Barbier--Darnal informatique</strong>
+            <br>All rights reserved.
+            <br>THE WEB SITE AND THE SOFTWARE AS A SERVICE ARE PROVIDED "AS IS", WITHOUT WARRANTY OF ANY
+            KIND, EXPRESS OR IMPLIED,
+            INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR
+            PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE
+            LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT,
+            TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE WEB SITE AND THE
+            SOFTWARE AS A SERVICE OR THE USE OR OTHER DEALINGS IN THE WEB SITE AND THE SOFTWARE AS A SERVICE.
+        </p>
+        <p><code>bpmn-js</code> v8.10.0 &#8669; &COPY; 2014-present Camunda Services GmbH
+            <br>Permission is hereby granted, free of charge, to any person obtaining a copy of
+            this software and associated documentation files (the "Software"), to deal in the
+            Software without restriction, including without limitation the rights to use, copy,
+            modify, merge, publish, distribute, sublicense, and/or sell copies of the Software,
+            and to permit persons to whom the Software is furnished to do so, subject to the
+            following conditions:
+            <br>The above copyright notice and this permission notice shall be included in all
+            copies or substantial portions of the Software.
+            <br>The source code responsible for displaying the bpmn.io project watermark that
+            links back to <code>https://bpmn.io</code> as part of rendered diagrams
+            MUST NOT be
+            removed or changed. When this software is being used in a website or application,
+            the watermark must stay fully visible and not visually overlapped by other elements.
+            <br>THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED,
+            INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR
+            PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE
+            LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT,
+            TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE
+            OR OTHER DEALINGS IN THE SOFTWARE.
+        </p>
+        <p><code>html2canvas</code> v1.4.1 &#8669; &COPY; 2012-present Niklas von Hertzen
+            (MIT License - <code>https://html2canvas.hertzen.com</code>)
+        </p>
+        <p><code>scion-core</code> v1.5.5 &#8669; &COPY; 2011-present Jacob Beard
+            (Apache License 2.0 - <code>https://github.com/jbeard4/SCION-CORE/blob/master/LICENSE.txt</code>)
+        </p>
+        <p><code>tippy.js</code> v6.3.7 &#8669; &COPY; 2017-present atomiks
+            (MIT License - <code>https://github.com/atomiks/tippyjs/blob/master/LICENSE</code>)
+        </p>
+    </div>
+</div>
+</body>
+</html>

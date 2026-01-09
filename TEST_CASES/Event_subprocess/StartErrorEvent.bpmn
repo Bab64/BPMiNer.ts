@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" id="Definitions_1xgxm19" targetNamespace="http://bpmn.io/schema/bpmn" exporter="bpmn-js (https://demo.bpmn.io)" exporterVersion="18.6.1">
+  <bpmn:process id="Process_1autync" isExecutable="false">
+    <bpmn:startEvent id="StartEvent_1rgppzd">
+      <bpmn:outgoing>Flow_1lm2nna</bpmn:outgoing>
+    </bpmn:startEvent>
+    <bpmn:sequenceFlow id="Flow_1lm2nna" sourceRef="StartEvent_1rgppzd" targetRef="Activity_1xfufeg" />
+    <bpmn:subProcess id="Activity_1b67tk0" triggeredByEvent="true">
+      <bpmn:task id="Activity_1bclo2r">
+        <bpmn:incoming>Flow_0iqqm8f</bpmn:incoming>
+        <bpmn:outgoing>Flow_0dw7m09</bpmn:outgoing>
+      </bpmn:task>
+      <bpmn:sequenceFlow id="Flow_0iqqm8f" sourceRef="Event_0q6rtn9" targetRef="Activity_1bclo2r" />
+      <bpmn:task id="Activity_1hpcwm6">
+        <bpmn:incoming>Flow_0dw7m09</bpmn:incoming>
+        <bpmn:outgoing>Flow_0la2mve</bpmn:outgoing>
+      </bpmn:task>
+      <bpmn:sequenceFlow id="Flow_0dw7m09" sourceRef="Activity_1bclo2r" targetRef="Activity_1hpcwm6" />
+      <bpmn:endEvent id="Event_09d4ujs">
+        <bpmn:incoming>Flow_0la2mve</bpmn:incoming>
+      </bpmn:endEvent>
+      <bpmn:sequenceFlow id="Flow_0la2mve" sourceRef="Activity_1hpcwm6" targetRef="Event_09d4ujs" />
+      <bpmn:startEvent id="Event_0q6rtn9" name="E">
+        <bpmn:outgoing>Flow_0iqqm8f</bpmn:outgoing>
+        <bpmn:errorEventDefinition id="ErrorEventDefinition_0kjzpgg" />
+      </bpmn:startEvent>
+    </bpmn:subProcess>
+    <bpmn:task id="Activity_1xfufeg">
+      <bpmn:incoming>Flow_1lm2nna</bpmn:incoming>
+      <bpmn:outgoing>Flow_10dc3uo</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:sequenceFlow id="Flow_10dc3uo" sourceRef="Activity_1xfufeg" targetRef="Event_0xs28zw" />
+    <bpmn:endEvent id="Event_0xs28zw" name="E">
+      <bpmn:incoming>Flow_10dc3uo</bpmn:incoming>
+      <bpmn:errorEventDefinition id="ErrorEventDefinition_15eui7u" />
+    </bpmn:endEvent>
+  </bpmn:process>
+  <bpmndi:BPMNDiagram id="BPMNDiagram_1">
+    <bpmndi:BPMNPlane id="BPMNPlane_1" bpmnElement="Process_1autync">
+      <bpmndi:BPMNShape id="_BPMNShape_StartEvent_2" bpmnElement="StartEvent_1rgppzd">
+        <dc:Bounds x="162" y="312" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_1xfufeg_di" bpmnElement="Activity_1xfufeg">
+        <dc:Bounds x="350" y="290" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Event_112i5jz_di" bpmnElement="Event_0xs28zw">
+        <dc:Bounds x="562" y="312" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="576" y="355" width="8" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_1n40i3y_di" bpmnElement="Activity_1b67tk0" isExpanded="true">
+        <dc:Bounds x="160" y="70" width="590" height="210" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_1bclo2r_di" bpmnElement="Activity_1bclo2r">
+        <dc:Bounds x="290" y="140" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_1hpcwm6_di" bpmnElement="Activity_1hpcwm6">
+        <dc:Bounds x="450" y="140" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Event_09d4ujs_di" bpmnElement="Event_09d4ujs">
+        <dc:Bounds x="612" y="162" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Event_0i0ntx9_di" bpmnElement="Event_0q6rtn9">
+        <dc:Bounds x="200" y="162" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="214" y="205" width="8" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="Flow_0iqqm8f_di" bpmnElement="Flow_0iqqm8f">
+        <di:waypoint x="236" y="180" />
+        <di:waypoint x="290" y="180" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_0dw7m09_di" bpmnElement="Flow_0dw7m09">
+        <di:waypoint x="390" y="180" />
+        <di:waypoint x="450" y="180" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_0la2mve_di" bpmnElement="Flow_0la2mve">
+        <di:waypoint x="550" y="180" />
+        <di:waypoint x="612" y="180" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_1lm2nna_di" bpmnElement="Flow_1lm2nna">
+        <di:waypoint x="198" y="330" />
+        <di:waypoint x="350" y="330" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_10dc3uo_di" bpmnElement="Flow_10dc3uo">
+        <di:waypoint x="450" y="330" />
+        <di:waypoint x="562" y="330" />
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>

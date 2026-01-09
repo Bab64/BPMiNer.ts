@@ -1,0 +1,47 @@
+{
+  "author": "Barbier--Darnal informatique - B--Di",
+  "description": "BPMN 2.x model execution",
+  "license": "MIT",
+  "main": "js/LiveBPMN.js",
+  "name": "BPMiNer.ts",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Bab64/BPMiNer.git"
+  },
+  "version": "1.0.9",
+  "scripts": {
+    "cleaning": "rimraf js node_modules package-lock.json prod",
+    "compilation": "tsc",
+    "packaging": "webpack --config LiveBPMN.config.js",
+    "save": "git add . && git commit -a -m \"Nov. 27, 2025\" && git remote && git push",
+    "TEST_BOUNDARY_EVENTS": "node js/TEST_CASES/Boundary_events",
+    "TEST_CYCLE": "node js/TEST_CASES/Cycle_from_exclusiveGateway",
+    "TEST_INCLUSIVE": "node js/TEST/Inclusive_gateway",
+    "TEST_PARALLEL": "node js/TEST/Parallel_gateway",
+    "TEST_TEST_CASE_1": "node js/TEST/TEST_CASE_1",
+    "TEST_TEST_CASE_1a": "node js/TEST/TEST_CASE_1a",
+    "TEST_TEST_CASE_1b": "node js/TEST/TEST_CASE_1b",
+    "TEST_TEST_CASE_2a": "node js/TEST/TEST_CASE_2a",
+    "TEST_TEST_CASE_3": "node js/TEST/TEST_CASE_3",
+    "TEST_TEST_CASE_3a": "node js/TEST/TEST_CASE_3a",
+    "TEST_TRAIN": "node js/TEST/Train"
+  },
+  "dependencies": {
+    "bpmn-js": "^8.10.0",
+    "bpmn-moddle": "^8.1.0",
+    "html2canvas": "^1.4.1",
+    "scion-core": "^1.5.5",
+    "tippy.js": "^6.3.7"
+  },
+  "devDependencies": {
+    "@types/bpmn-moddle": "^9.0.0",
+    "@types/node": "^18.19.130",
+    "css-loader": "^7.1.2",
+    "rimraf": "^5.0.10",
+    "style-loader": "^4.0.0",
+    "ts-loader": "^9.5.4",
+    "typescript": "^5.9.3",
+    "webpack": "^5.103.0",
+    "webpack-cli": "^6.0.1"
+  }
+}

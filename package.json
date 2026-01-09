@@ -6,14 +6,14 @@
   "name": "BPMiNer.ts",
   "repository": {
     "type": "git",
-    "url": "https://github.com/Bab64/BPMiNer.git"
+    "url": "https://github.com/Bab64/BPMiNer.ts.git"
   },
   "version": "1.0.9",
   "scripts": {
     "cleaning": "rimraf js node_modules package-lock.json prod",
     "compilation": "tsc",
     "packaging": "webpack --config LiveBPMN.config.js",
-    "save": "git add . && git commit -a -m \"Nov. 27, 2025\" && git remote && git push",
+    "save": "git add . && git commit -a -m \"Jan. 9, 2026\" && git remote && git push",
     "TEST_BOUNDARY_EVENTS": "node js/TEST_CASES/Boundary_events",
     "TEST_CYCLE": "node js/TEST_CASES/Cycle_from_exclusiveGateway",
     "TEST_INCLUSIVE": "node js/TEST/Inclusive_gateway",

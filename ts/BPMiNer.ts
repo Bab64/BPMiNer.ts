@@ -18,7 +18,7 @@ import {SCION} from "./SCION-CORE";
 /** WebPack configuration (this code does not work in the browser) */
 import BpmnModdle from 'bpmn-moddle';
 import * as scion from 'scion-core';  // See "Global.d.ts"...
-import 'tippy.js/dist/tippy.css';
+// import 'tippy.js/dist/tippy.css';
 import tippy from 'tippy.js';
 /** End of WebPack configuration */
 
@@ -360,14 +360,6 @@ export default class BPMiNer {
     /* Methods: fromXML - toXML - create - getType - createAny - getPackage - getPackages - getElementDescriptor - hasType - getPropertyDescriptor - getTypeDescriptor */
     private static readonly _Moddle = new BpmnModdle();
     public static Viewer: any;
-    // private static readonly _Overlays = BPMiNer._Viewer.get('overlays'); // https://github.com/bpmn-io/bpmn-js-examples/tree/master/overlays
-    // private static _Display_overlays_API(): void { // BPMiNer._Display_overlays_API(); -> get - add - remove - show - hide - clear
-    //     const functions = [];
-    //     for (const f in BPMiNer._Overlays)
-    //         if (typeof BPMiNer._Overlays[f] === "function" && BPMiNer._Overlays.hasOwnProperty(f)) // Inherited functions (with comment) as well...
-    //             functions.push(f);
-    //     window.alert(functions.join(" - "));
-    // };
 
     private _XML: Promise<string>;
     get XML(): Promise<string> {
@@ -1214,7 +1206,7 @@ class BPMiNer_process implements SCION.State_machine {
                 BPMiNer.Get_initial_flow_object_as_state(region_in_parallel).transitions!.push({
                     event: sequence_flow.id,
                     onTransition: this._onTransition.bind(this, sequence_flow),
-                    target: initial_flow_object_as_state.id!
+                    target: initial_flow_object_as_state_id!
                 }));
     }
 
@@ -1249,6 +1241,14 @@ class BPMiNer_process implements SCION.State_machine {
         * Execution closure amounts to "adjusting" -complex, exclusive, inclusive, and parallel- FORK gateways without JOIN gateways as counterparts...
         */
         const region_in_parallel: Region_in_parallel = state as Region_in_parallel;
+
+
+        if(execution_flow.id==='f4')
+            console.log('_no_join');
+       const r=BPMiNer.Is_gateway_forked_(Gateway_type.BPMN_ExclusiveGateway, region_in_parallel);
+
+
+
         if (!BPMiNer.Is_gateway_forked_(Gateway_type.BPMN_ComplexGateway, region_in_parallel)
             && !BPMiNer.Is_gateway_forked_(Gateway_type.BPMN_ExclusiveGateway, region_in_parallel)
             && !BPMiNer.Is_gateway_forked_(Gateway_type.BPMN_InclusiveGateway, region_in_parallel)
@@ -1459,9 +1459,9 @@ class BPMiNer_process implements SCION.State_machine {
             throw new BPMN_error(activity, ...Array.from(status.validation));
         if (!BPMiNer.Is_start_activity_(me)) {
             // './TEST_CASES/Loopback/Loopback_versus_reentrance_.bpmn'
-            if (BPMiNer.Get_name_when_possible(activity) === "Send MMS") {
-                let stop = true; // Breakpoint for test only...
-            }
+            // if (BPMiNer.Get_name_when_possible(activity) === "Send MMS") {
+            //     let stop = true; // Breakpoint for test only...
+            // }
             BPMiNer.Compute_execution_path(me, activity, status);
             if (status.validation.has(Validation.Loopback))
                 return status;
@@ -2499,7 +2499,7 @@ class BPMiNer_process implements SCION.State_machine {
 
     private _join(join_gateway: Gateway, execution_flow: Sequence_flow, states: SCION.State[]): never | SCION.State {
         let region_in_parallel: Region_in_parallel = states.pop() as Region_in_parallel;
-        if (BPMiNer.Trace) console.assert(region_in_parallel, "'_join' >> 'region_in_parallel', untrue.");
+        if (BPMiNer.Trace) console.assert(region_in_parallel !== undefined, "'_join' >> 'region_in_parallel', untrue.");
         if (!BPMiNer.Is_region_in_parallel_(region_in_parallel)) {
             /**
              * Ver. 1.0.6, 'KUL.bpmn'
@@ -2518,7 +2518,7 @@ class BPMiNer_process implements SCION.State_machine {
             if (BPMiNer.Is_region_in_parallel_(states[states.length - 1])) {
                 // 'Exclusive_gateway_.bpmn': 'Subprocess'
                 region_in_parallel = states.pop() as Region_in_parallel;
-                if (BPMiNer.Trace) console.assert(region_in_parallel, "'_join' >> 'region_in_parallel', untrue.");
+                if (BPMiNer.Trace) console.assert(region_in_parallel !== undefined, "'_join' >> 'region_in_parallel', untrue.");
             } else {
                 // 'Exclusive_join.bpmn'
                 // 'Train.bpmn'
@@ -2745,7 +2745,7 @@ class BPMiNer_process implements SCION.State_machine {
 
     private _join_parallel(join_gateway: Gateway, execution_flow: Sequence_flow, states: SCION.State[]): never | SCION.State {
         let region_in_parallel: Region_in_parallel = states.pop() as Region_in_parallel;
-        if (BPMiNer.Trace) console.assert(region_in_parallel, "'_join_parallel' >> 'region_in_parallel', untrue.");
+        if (BPMiNer.Trace) console.assert(region_in_parallel !== undefined, "'_join_parallel' >> 'region_in_parallel', untrue.");
         if (!BPMiNer.Is_region_in_parallel_(region_in_parallel))
             throw new BPMN_error(join_gateway, BPMN_error.No_detected_region_in_parallel);
 
@@ -2753,7 +2753,7 @@ class BPMiNer_process implements SCION.State_machine {
             if (BPMiNer.Is_region_in_parallel_(states[states.length - 1])) {
                 // 'Parallel_gateway__.bpmn': 'Subprocess'
                 region_in_parallel = states.pop() as Region_in_parallel;
-                if (BPMiNer.Trace) console.assert(region_in_parallel, "'_join' >> 'region_in_parallel', untrue.");
+                if (BPMiNer.Trace) console.assert(region_in_parallel !== undefined, "'_join' >> 'region_in_parallel', untrue.");
             } else {
                 this._create_and_link_non_visual_state(join_gateway, execution_flow, region_in_parallel);
                 return states[states.length - 1];
@@ -2956,6 +2956,17 @@ class BPMiNer_process implements SCION.State_machine {
                  * Assign (specific) animation behavior for direct outgoing seq. flows.
                  * Note that BPMN "default" seq. flows *DO NOT* react to 'click'.
                  */
+
+
+
+                if (sequence_flow.id === "f4")
+                    console.log('f4');
+
+                 if (sequence_flow.id === "f5")
+                    console.log('f5');
+
+
+
                 if (default_ === undefined || (default_ !== undefined && sequence_flow.id !== default_.id))
                     BPMiNer.Get_SVGGElement(sequence_flow.id).addEventListener('click', (me: MouseEvent) => {
                         me.stopPropagation();
@@ -3331,14 +3342,6 @@ class BPMiNer_process implements SCION.State_machine {
         return process;
     }
 }
-
-// (function (): void { // Visualize API of 'BPMiNer.Viewer'
-//     const functions = [];
-//     for (const f in BPMiNer.Viewer)
-//         if (typeof BPMiNer.Viewer[f] === "function" /*&& BPMiNer.Viewer.hasOwnProperty(f)*/) // Inherited functions (with comment) as well...
-//             functions.push(f);
-//     window.alert("BPMiNer.Viewer API: " + functions.join(" - "));
-// })();
 
 class BPMN_error extends Error {
     public static readonly BPMN_element_type_is_not_supported: string = "BPMN element type is not supported";

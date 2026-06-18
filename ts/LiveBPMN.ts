@@ -1,5 +1,6 @@
 /** WebPack configuration (this code does not work in the browser) */
-import BpmnJS from 'bpmn-js'; // See "Global.d.ts"...
+// import BpmnJS from 'bpmn-js'; // See "Global.d.ts"...
+import BpmnJS from 'bpmn-js/dist/bpmn-navigated-viewer.production.min.js'; // See "Global.d.ts"...
 import html2canvas from 'html2canvas';
 import BPMiNer, {Test_case} from "./BPMiNer";
 /** End of WebPack configuration */
@@ -172,7 +173,31 @@ window.addEventListener('DOMContentLoaded', async () => {
     };
 
     const liveBPMN = window.document.getElementById("LiveBPMN") as HTMLDivElement; // See "LiveBPMN" as id. in 'index.html'...
+
+    // https://github.com/bpmn-io/bpmn-js/blob/main/lib/Viewer.js
+    // https://github.com/bpmn-io/bpmn-js/blob/main/lib/NavigatedViewer.js
+    /** NavigatedViewer is used to get (see 'LiveBPMN.com.html') scrolling with mouse */
     BPMiNer.Viewer = new BpmnJS({container: liveBPMN});
+
+    /** TEST */
+    // (function (): void { // Visualize API of 'BPMiNer.Viewer'
+    //     const functions = [];
+    //     for (const f in BPMiNer.Viewer)
+    //         if (typeof BPMiNer.Viewer[f] === "function" /*&& BPMiNer.Viewer.hasOwnProperty(f)*/) // Inherited functions (with comment) as well...
+    //             functions.push(f);
+    //     //window.alert("BPMiNer.Viewer API: " + functions.join(" - "));
+    // })();
+
+    // const overlays = BPMiNer.Viewer.get('overlays'); // https://github.com/bpmn-io/bpmn-js-examples/tree/master/overlays
+    // (function (): void { // BPMiNer._Display_overlays_API(); -> get - add - remove - show - hide - clear
+    //     const functions = [];
+    //     for (const f in overlays)
+    //         if (typeof overlays[f] === "function" && overlays.hasOwnProperty(f)) // Inherited functions (with comment) as well...
+    //             functions.push(f);
+    //     window.alert(functions.join(" - "));
+    // })();
+    /** End of TEST */
+
     window.addEventListener('fit-viewport', () => BPMiNer.Viewer.get('canvas').zoom('fit-viewport'));
 
     window.document.body.addEventListener(LiveBPMN.Reload, () => {

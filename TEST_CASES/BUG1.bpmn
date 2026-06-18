@@ -1,0 +1,459 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:zeebe="http://camunda.org/schema/zeebe/1.0" xmlns:modeler="http://camunda.org/schema/modeler/1.0" xmlns:camunda="http://camunda.org/schema/1.0/bpmn" id="Defs_C8_OB" targetNamespace="http://example.com/open-banking" exporter="Camunda Modeler" exporterVersion="5.42.0" modeler:executionPlatform="Camunda Cloud" modeler:executionPlatformVersion="8.5.0" camunda:diagramRelationId="a6901222-9f5a-4d19-8315-05f809452842">
+
+    <bpmn:message id="Message_TinkCallback" name="TinkCallbackReceived" />
+
+    <bpmn:error id="Error_NonEligible" name="openBankingFailed" errorCode="openBankingFailed" />
+
+    <bpmn:error id="Error_InitOBTimeout" name="Init OB Timeout" errorCode="INIT_OB_TIMEOUT" />
+
+    <bpmn:error id="Error_SaveTinkTimeout" name="Save Tink Timeout" errorCode="SAVE_TINK_TIMEOUT" />
+
+    <bpmn:error id="Error_CategorisationTimeout" name="Categorisation Timeout" errorCode="CATEG_TIMEOUT" />
+
+    <bpmn:error id="Error_OpenBankingFailed" name="OpenBankingNotification" errorCode="OpenBankingFailed" />
+
+    <bpmn:process id="OpenBanking" name="OpenBanking" isExecutable="true">
+
+        <bpmn:extensionElements>
+
+            <zeebe:properties>
+
+                <zeebe:property name="camundaModeler:exampleOutputJson" value="{&#10;  &#34;country&#34;: &#34;FR&#34;,&#10;  &#34;requestId&#34;: &#34;2026021900005&#34;,&#10;  &#34;caseId&#34;: &#34;7ab3cf0e-67b7-4dc9-96ab-fe9637a92c32&#34;,&#10;  &#34;useCase&#34;: &#34;FRB2C&#34;,&#10;  &#34;multiBank&#34;: true,&#10;  &#34;maxBanks&#34;: 2,&#10;  &#34;obJourneyTimeOut&#34;:&#34;PT1M&#34;&#10;}" />
+
+            </zeebe:properties>
+
+        </bpmn:extensionElements>
+
+        <bpmn:startEvent id="StartOpenBanking" name="Start Open Banking Process">
+
+            <bpmn:extensionElements>
+
+                <zeebe:properties>
+
+                    <zeebe:property name="camundaModeler:exampleOutputJson" value="{&#10;  &#34;country&#34;: &#34;FR&#34;,&#10;  &#34;requestId&#34;: &#34;2025112100006&#34;,&#10;  &#34;caseId&#34;: &#34;7ab3cf0e-67b7-4dc9-96ab-fe9637a92c32&#34;,&#10;  &#34;useCase&#34;: &#34;FRB2C&#34;,&#10;  &#34;multiBank&#34;: true,&#10;  &#34;maxBanks&#34;: 2,&#10;  &#34;obJourneyTimeOut&#34;:&#34;PT1M&#34;&#10;}" />
+
+                </zeebe:properties>
+
+            </bpmn:extensionElements>
+
+            <bpmn:outgoing>Flow_Start_To_CallEligibility</bpmn:outgoing>
+
+        </bpmn:startEvent>
+
+        <bpmn:sequenceFlow id="Flow_Start_To_CallEligibility" sourceRef="StartOpenBanking" targetRef="OpenBankingUseCaseEligibility" />
+
+        <bpmn:sequenceFlow id="Flow_GwMulti_To_SecondOB" name="Yes" sourceRef="Gateway_MultiBankEligible" targetRef="Wait4CustomerAnswer">
+
+            <bpmn:extensionElements>
+
+                <zeebe:properties>
+
+                    <zeebe:property name="maxBanks" value="=maxBanks-1" />
+
+                </zeebe:properties>
+
+            </bpmn:extensionElements>
+
+            <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">=true</bpmn:conditionExpression>
+
+        </bpmn:sequenceFlow>
+
+        <bpmn:sequenceFlow id="Flow_GwMulti_To_FinalAgg" sourceRef="Gateway_MultiBankEligible" targetRef="Gateway_1559zi5" />
+
+        <bpmn:sequenceFlow id="Flow_13g9jj5" name="Yes" sourceRef="Gateway_0muj85u" targetRef="Event_0egxzmh">
+
+            <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">=true</bpmn:conditionExpression>
+
+        </bpmn:sequenceFlow>
+
+        <bpmn:sequenceFlow id="Flow_0tziyqq" sourceRef="OpenBankingUseCaseEligibility" targetRef="Event_0egxzmh" />
+
+        <bpmn:exclusiveGateway id="Gateway_MultiBankEligible" default="Flow_GwMulti_To_FinalAgg">
+
+            <bpmn:incoming>Flow_01gcfqa</bpmn:incoming>
+
+            <bpmn:outgoing>Flow_GwMulti_To_SecondOB</bpmn:outgoing>
+
+            <bpmn:outgoing>Flow_GwMulti_To_FinalAgg</bpmn:outgoing>
+
+        </bpmn:exclusiveGateway>
+
+        <bpmn:exclusiveGateway id="Gateway_0muj85u">
+
+            <bpmn:incoming>Flow_0apucoi</bpmn:incoming>
+
+            <bpmn:outgoing>Flow_13g9jj5</bpmn:outgoing>
+
+            <bpmn:outgoing>Flow_1d6pfon</bpmn:outgoing>
+
+        </bpmn:exclusiveGateway>
+
+        <bpmn:exclusiveGateway id="Gateway_1559zi5">
+
+            <bpmn:incoming>Flow_GwMulti_To_FinalAgg</bpmn:incoming>
+
+            <bpmn:incoming>Flow_0pzafir</bpmn:incoming>
+
+            <bpmn:outgoing>Flow_0apucoi</bpmn:outgoing>
+
+        </bpmn:exclusiveGateway>
+
+        <bpmn:intermediateThrowEvent id="Event_0egxzmh" name="Perform">
+
+            <bpmn:extensionElements>
+
+                <zeebe:ioMapping>
+
+                    <zeebe:output source="=&#34;performOBJourney&#34;" target="currentStep" />
+
+                </zeebe:ioMapping>
+
+            </bpmn:extensionElements>
+
+            <bpmn:incoming>Flow_13g9jj5</bpmn:incoming>
+
+            <bpmn:incoming>Flow_0tziyqq</bpmn:incoming>
+
+            <bpmn:outgoing>Flow_01gcfqa</bpmn:outgoing>
+
+        </bpmn:intermediateThrowEvent>
+
+        <bpmn:sequenceFlow id="Flow_01gcfqa" sourceRef="Event_0egxzmh" targetRef="Gateway_MultiBankEligible" />
+
+        <bpmn:sequenceFlow id="Flow_0apucoi" sourceRef="Gateway_1559zi5" targetRef="Gateway_0muj85u" />
+
+        <bpmn:endEvent id="Event_1rmj92i">
+
+            <bpmn:incoming>Flow_1d6pfon</bpmn:incoming>
+
+        </bpmn:endEvent>
+
+        <bpmn:sequenceFlow id="Flow_1d6pfon" sourceRef="Gateway_0muj85u" targetRef="Event_1rmj92i" />
+
+        <bpmn:sequenceFlow id="Flow_0pzafir" sourceRef="Wait4CustomerAnswer" targetRef="Gateway_1559zi5" />
+
+        <bpmn:endEvent id="EndError_NonEligible" name="Invalid Use Case Error">
+
+            <bpmn:incoming>Flow_BoundaryNonEligible_To_EndErrorNonEligible</bpmn:incoming>
+
+            <bpmn:escalationEventDefinition id="EscalationEventDefinition_0gq48e9" escalationRef="Escalation_3nieg7b" />
+
+        </bpmn:endEvent>
+
+        <bpmn:boundaryEvent id="BoundaryError_NonEligible" attachedToRef="OpenBankingUseCaseEligibility">
+
+            <bpmn:extensionElements>
+
+                <zeebe:ioMapping>
+
+                    <zeebe:output source="=currentStep" target="currentStep" />
+
+                </zeebe:ioMapping>
+
+            </bpmn:extensionElements>
+
+            <bpmn:outgoing>Flow_BoundaryNonEligible_To_EndErrorNonEligible</bpmn:outgoing>
+
+            <bpmn:errorEventDefinition errorRef="Error_NonEligible" />
+
+        </bpmn:boundaryEvent>
+
+        <bpmn:sequenceFlow id="Flow_BoundaryNonEligible_To_EndErrorNonEligible" sourceRef="BoundaryError_NonEligible" targetRef="EndError_NonEligible" />
+
+        <bpmn:task id="OpenBankingUseCaseEligibility" name="x">
+
+            <bpmn:incoming>Flow_Start_To_CallEligibility</bpmn:incoming>
+
+            <bpmn:outgoing>Flow_0tziyqq</bpmn:outgoing>
+
+        </bpmn:task>
+
+        <bpmn:task id="Wait4CustomerAnswer" name="u">
+
+            <bpmn:incoming>Flow_GwMulti_To_SecondOB</bpmn:incoming>
+
+            <bpmn:outgoing>Flow_0pzafir</bpmn:outgoing>
+
+        </bpmn:task>
+
+        <bpmn:textAnnotation id="TextAnnotation_0q3xjjl">
+
+            <bpmn:text>ca coince ici à cause du boundary si on l'el=nlève ca marche ???</bpmn:text>
+
+        </bpmn:textAnnotation>
+
+        <bpmn:association id="Association_105z2zp" associationDirection="None" sourceRef="Event_0egxzmh" targetRef="TextAnnotation_0q3xjjl" />
+
+        <bpmn:association id="Association_1ar3sop" associationDirection="None" sourceRef="TextAnnotation_0q3xjjl" targetRef="BoundaryError_NonEligible" />
+
+    </bpmn:process>
+
+    <bpmn:escalation id="Escalation_3nieg7b" name="OpenBankingNotification" escalationCode="OpenBankingNotification" />
+
+    <bpmn:message id="Message_0s3kpk3" name="customerAnswerReceived">
+
+        <bpmn:extensionElements>
+
+            <zeebe:subscription correlationKey="=requestId" />
+
+        </bpmn:extensionElements>
+
+    </bpmn:message>
+
+    <bpmn:message id="Message_145uadd" name="wait4EndOfOBEvent">
+
+        <bpmn:extensionElements>
+
+            <zeebe:subscription correlationKey="=requestId" />
+
+        </bpmn:extensionElements>
+
+    </bpmn:message>
+
+    <bpmndi:BPMNDiagram id="Diagram_Main">
+
+        <bpmndi:BPMNPlane id="Plane_Main" bpmnElement="OpenBanking">
+
+            <bpmndi:BPMNShape id="DI_Start_OpenBanking" bpmnElement="StartOpenBanking">
+
+                <dc:Bounds x="180" y="312" width="36" height="36" />
+
+                <bpmndi:BPMNLabel>
+
+                    <dc:Bounds x="158" y="348" width="83" height="27" />
+
+                </bpmndi:BPMNLabel>
+
+            </bpmndi:BPMNShape>
+
+            <bpmndi:BPMNShape id="Gateway_0dwd1t8_di" bpmnElement="Gateway_MultiBankEligible" isMarkerVisible="true">
+
+                <dc:Bounds x="1070" y="305" width="50" height="50" />
+
+                <bpmndi:BPMNLabel>
+
+                    <dc:Bounds x="1030" y="346" width="48" height="27" />
+
+                </bpmndi:BPMNLabel>
+
+            </bpmndi:BPMNShape>
+
+            <bpmndi:BPMNShape id="Gateway_0lyb39c_di" bpmnElement="Gateway_0muj85u" isMarkerVisible="true">
+
+                <dc:Bounds x="1535" y="384" width="50" height="50" />
+
+                <bpmndi:BPMNLabel>
+
+                    <dc:Bounds x="1526" y="444" width="67" height="27" />
+
+                </bpmndi:BPMNLabel>
+
+            </bpmndi:BPMNShape>
+
+            <bpmndi:BPMNShape id="Gateway_1559zi5_di" bpmnElement="Gateway_1559zi5" isMarkerVisible="true">
+
+                <dc:Bounds x="1413" y="384" width="50" height="50" />
+
+            </bpmndi:BPMNShape>
+
+            <bpmndi:BPMNShape id="Event_0egxzmh_di" bpmnElement="Event_0egxzmh">
+
+                <dc:Bounds x="632" y="312" width="36" height="36" />
+
+                <bpmndi:BPMNLabel>
+
+                    <dc:Bounds x="632" y="355" width="40" height="14" />
+
+                </bpmndi:BPMNLabel>
+
+            </bpmndi:BPMNShape>
+
+            <bpmndi:BPMNShape id="Event_1rmj92i_di" bpmnElement="Event_1rmj92i">
+
+                <dc:Bounds x="1662" y="391" width="36" height="36" />
+
+            </bpmndi:BPMNShape>
+
+            <bpmndi:BPMNShape id="Event_0x49de9_di" bpmnElement="EndError_NonEligible">
+
+                <dc:Bounds x="472" y="467" width="36" height="36" />
+
+                <bpmndi:BPMNLabel>
+
+                    <dc:Bounds x="448" y="513" width="84" height="27" />
+
+                </bpmndi:BPMNLabel>
+
+            </bpmndi:BPMNShape>
+
+            <bpmndi:BPMNShape id="Activity_0axi4mp_di" bpmnElement="OpenBankingUseCaseEligibility">
+
+                <dc:Bounds x="410" y="290" width="100" height="80" />
+
+                <bpmndi:BPMNLabel />
+
+            </bpmndi:BPMNShape>
+
+            <bpmndi:BPMNShape id="Activity_1htjv2e_di" bpmnElement="Wait4CustomerAnswer">
+
+                <dc:Bounds x="1388" y="210" width="100" height="80" />
+
+                <bpmndi:BPMNLabel />
+
+            </bpmndi:BPMNShape>
+
+            <bpmndi:BPMNEdge id="Association_105z2zp_di" bpmnElement="Association_105z2zp">
+
+                <di:waypoint x="651" y="348" />
+
+                <di:waypoint x="659" y="450" />
+
+            </bpmndi:BPMNEdge>
+
+            <bpmndi:BPMNEdge id="Association_1ar3sop_di" bpmnElement="Association_1ar3sop">
+
+                <di:waypoint x="610" y="456" />
+
+                <di:waypoint x="504" y="380" />
+
+            </bpmndi:BPMNEdge>
+
+            <bpmndi:BPMNShape id="DI_Boundary_NE" bpmnElement="BoundaryError_NonEligible">
+
+                <dc:Bounds x="472" y="352" width="36" height="36" />
+
+                <bpmndi:BPMNLabel>
+
+                    <dc:Bounds x="315" y="396" width="72" height="27" />
+
+                </bpmndi:BPMNLabel>
+
+            </bpmndi:BPMNShape>
+
+            <bpmndi:BPMNEdge id="DI_Flow_Start_To_CallEligibility" bpmnElement="Flow_Start_To_CallEligibility">
+
+                <di:waypoint x="216" y="330" />
+
+                <di:waypoint x="410" y="330" />
+
+            </bpmndi:BPMNEdge>
+
+            <bpmndi:BPMNEdge id="DI_Flow_GwMulti_To_SecondOB" bpmnElement="Flow_GwMulti_To_SecondOB">
+
+                <di:waypoint x="1095" y="305" />
+
+                <di:waypoint x="1095" y="250" />
+
+                <di:waypoint x="1388" y="250" />
+
+                <bpmndi:BPMNLabel>
+
+                    <dc:Bounds x="1171" y="233" width="18" height="14" />
+
+                </bpmndi:BPMNLabel>
+
+            </bpmndi:BPMNEdge>
+
+            <bpmndi:BPMNEdge id="DI_Flow_GwMulti_To_FinalAgg" bpmnElement="Flow_GwMulti_To_FinalAgg">
+
+                <di:waypoint x="1095" y="355" />
+
+                <di:waypoint x="1095" y="409" />
+
+                <di:waypoint x="1413" y="409" />
+
+                <bpmndi:BPMNLabel>
+
+                    <dc:Bounds x="1012" y="423" width="15" height="14" />
+
+                </bpmndi:BPMNLabel>
+
+            </bpmndi:BPMNEdge>
+
+            <bpmndi:BPMNEdge id="Flow_13g9jj5_di" bpmnElement="Flow_13g9jj5">
+
+                <di:waypoint x="1560" y="384" />
+
+                <di:waypoint x="1560" y="140" />
+
+                <di:waypoint x="650" y="140" />
+
+                <di:waypoint x="650" y="312" />
+
+                <bpmndi:BPMNLabel>
+
+                    <dc:Bounds x="1096" y="122" width="18" height="14" />
+
+                </bpmndi:BPMNLabel>
+
+            </bpmndi:BPMNEdge>
+
+            <bpmndi:BPMNEdge id="Flow_0tziyqq_di" bpmnElement="Flow_0tziyqq">
+
+                <di:waypoint x="510" y="330" />
+
+                <di:waypoint x="632" y="330" />
+
+            </bpmndi:BPMNEdge>
+
+            <bpmndi:BPMNEdge id="Flow_01gcfqa_di" bpmnElement="Flow_01gcfqa">
+
+                <di:waypoint x="668" y="330" />
+
+                <di:waypoint x="1070" y="330" />
+
+            </bpmndi:BPMNEdge>
+
+            <bpmndi:BPMNEdge id="Flow_0apucoi_di" bpmnElement="Flow_0apucoi">
+
+                <di:waypoint x="1463" y="409" />
+
+                <di:waypoint x="1535" y="409" />
+
+            </bpmndi:BPMNEdge>
+
+            <bpmndi:BPMNEdge id="Flow_1d6pfon_di" bpmnElement="Flow_1d6pfon">
+
+                <di:waypoint x="1585" y="409" />
+
+                <di:waypoint x="1662" y="409" />
+
+            </bpmndi:BPMNEdge>
+
+            <bpmndi:BPMNEdge id="Flow_0pzafir_di" bpmnElement="Flow_0pzafir">
+
+                <di:waypoint x="1438" y="290" />
+
+                <di:waypoint x="1438" y="384" />
+
+            </bpmndi:BPMNEdge>
+
+            <bpmndi:BPMNEdge id="DI_Flow_BoundaryNonEligible_To_EndErrorNonEligible" bpmnElement="Flow_BoundaryNonEligible_To_EndErrorNonEligible">
+
+                <di:waypoint x="490" y="388" />
+
+                <di:waypoint x="490" y="467" />
+
+                <bpmndi:BPMNLabel>
+
+                    <dc:Bounds x="377" y="425" width="59" height="14" />
+
+                </bpmndi:BPMNLabel>
+
+            </bpmndi:BPMNEdge>
+
+            <bpmndi:BPMNShape id="TextAnnotation_0q3xjjl_di" bpmnElement="TextAnnotation_0q3xjjl">
+
+                <dc:Bounds x="610" y="450" width="100" height="84" />
+
+                <bpmndi:BPMNLabel />
+
+            </bpmndi:BPMNShape>
+
+        </bpmndi:BPMNPlane>
+
+    </bpmndi:BPMNDiagram>
+
+</bpmn:definitions>
